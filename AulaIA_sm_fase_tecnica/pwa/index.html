@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="AulaIA.sm — tu profesora particular">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>AulaIA.sm</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">A</div>
+      <div><strong>AulaIA.sm</strong><small>Tu espacio para aprender</small></div>
+      <button class="avatar" aria-label="Perfil">3º</button>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <p class="eyebrow">TU PROFESORA PARTICULAR</p>
+        <h1>Hola, ¿qué vamos a aprender hoy?</h1>
+        <p class="muted">Podemos hablar, escribir o estudiar tus propios apuntes.</p>
+        <div class="hero-card">
+          <div class="orb">✦</div>
+          <div><span class="pill">3.º ESO · Madrid</span><h2>Estoy aquí para ayudarte</h2><p>Con calma, paso a paso y sin rendirnos.</p></div>
+          <button class="primary" data-go="tutor">Empezar una clase <span>→</span></button>
+        </div>
+        <h3>¿Qué quieres hacer?</h3>
+        <div class="action-grid">
+          <button class="action-card" data-go="tutor"><span>◉</span><b>Hablar con la profesora</b><small>Voz o texto</small></button>
+          <button class="action-card" data-go="library"><span>▤</span><b>Subir mis apuntes</b><small>Fotos y documentos</small></button>
+          <button class="action-card" data-go="progress"><span>↗</span><b>Ver mi progreso</b><small>Temas y repasos</small></button>
+          <button class="action-card" data-go="subjects"><span>▦</span><b>Mis asignaturas</b><small>Organiza tu estudio</small></button>
+        </div>
+        <div class="note"><b>Continuar aprendiendo</b><p>Cuando conectemos tu cuenta, aquí aparecerá el tema pendiente de tu última clase.</p></div>
+      </section>
+
+      <section id="tutor" class="screen">
+        <p class="eyebrow">AULAIA · CONVERSACIÓN</p>
+        <h1>Tu profesora</h1>
+        <div class="settings-row">
+          <label for="voice">Voz preferida</label>
+          <select id="voice">
+            <option value="marin">Marin</option><option value="cedar">Cedar</option>
+            <option value="coral">Coral</option><option value="shimmer">Shimmer</option>
+            <option value="sage">Sage</option><option value="verse">Verse</option>
+            <option value="alloy">Alloy</option><option value="ash">Ash</option>
+            <option value="ballad">Ballad</option><option value="echo">Echo</option>
+          </select>
+        </div>
+        <div class="chat-card">
+          <div class="teacher-line"><div class="teacher-icon">✦</div><div><b>Profesora AulaIA</b><small>Equilibrada · Cercana · Exigente</small></div><span class="online-dot"></span></div>
+          <div id="messages" class="messages">
+            <div class="bubble teacher">¡Hola! ¿Qué asignatura quieres trabajar hoy? Podemos empezar por tus apuntes o resolver una duda juntos.</div>
+            <div class="demo-label">DEMO: las respuestas todavía no están conectadas a la IA.</div>
+          </div>
+          <div class="composer">
+            <button id="micBtn" class="round-btn" aria-label="Micrófono">◉</button>
+            <input id="messageInput" type="text" placeholder="Escribe tu pregunta..." autocomplete="off">
+            <button id="sendBtn" class="send-btn" aria-label="Enviar">↑</button>
+          </div>
+          <p id="micStatus" class="micro muted">El micrófono se activará al conectar el servicio de voz.</p>
+        </div>
+        <p class="micro muted">La conversación de esta maqueta no se guarda ni se envía a ningún servidor.</p>
+      </section>
+
+      <section id="library" class="screen">
+        <p class="eyebrow">TUS MATERIALES</p><h1>Biblioteca de apuntes</h1>
+        <p class="muted">Añade fotos, PDFs o documentos para preparar tus clases.</p>
+        <div class="upload-panel">
+          <div class="upload-icon">＋</div>
+          <h2>Incorpora material de estudio</h2>
+          <p>Selecciona un documento o fotografía. En esta demo solo se muestra el archivo localmente.</p>
+          <label class="primary file-label">Elegir archivos<input id="fileInput" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,image/*,application/pdf" multiple></label>
+          <label class="secondary file-label">Hacer una foto<input id="cameraInput" type="file" accept="image/*" capture="environment"></label>
+        </div>
+        <h3>Archivos seleccionados</h3><div id="fileList" class="file-list"><p class="muted">Todavía no has seleccionado archivos.</p></div>
+        <div class="note"><b>Cuando esté conectado</b><p>La profesora identificará asignatura, tema y páginas, y te propondrá un resumen, una explicación y ejercicios.</p></div>
+      </section>
+
+      <section id="subjects" class="screen">
+        <p class="eyebrow">3.º ESO · COMUNIDAD DE MADRID</p><h1>Mis asignaturas</h1>
+        <p class="muted">Activa las materias que realmente cursas. La lista se ajustará a tu centro.</p>
+        <div id="subjectList" class="subject-list"></div>
+      </section>
+
+      <section id="progress" class="screen">
+        <p class="eyebrow">TU EVOLUCIÓN</p><h1>Mi progreso</h1>
+        <div class="progress-card"><span class="pill">Tu espacio académico</span><h2>Tu aprendizaje, paso a paso</h2><p>Cuando se conecte la memoria académica, verás aquí los temas estudiados, lo que ya dominas y lo que conviene repasar.</p></div>
+        <div class="stat-grid"><div><strong>—</strong><small>Temas trabajados</small></div><div><strong>—</strong><small>Ejercicios realizados</small></div><div><strong>—</strong><small>Próximo repaso</small></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación">
+      <button class="nav-item active" data-go="home"><span>⌂</span>Inicio</button>
+      <button class="nav-item" data-go="tutor"><span>◉</span>Profesora</button>
+      <button class="nav-item" data-go="library"><span>▤</span>Apuntes</button>
+      <button class="nav-item" data-go="progress"><span>↗</span>Progreso</button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
